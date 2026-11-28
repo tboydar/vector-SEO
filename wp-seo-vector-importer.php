@@ -24,9 +24,9 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'WP_SEO_VI_VERSION', '0.2.0' );
 define( 'WP_SEO_VI_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WP_SEO_VI_URL', plugin_dir_url( __FILE__ ) );
-define( 'WP_SEO_VI_DATA_DIR', WP_SEO_VI_PATH . 'data/' ); // 保留此常量以兼容舊資料
+define( 'WP_SEO_VI_DATA_DIR', WP_SEO_VI_PATH . 'data/' ); // 保留此常數以相容舊資料
 
-// 資料庫類型常量
+// 資料庫類型常數
 define( 'WP_SEO_VI_DB_TYPE_SQLITE', 'sqlite' );
 define( 'WP_SEO_VI_DB_TYPE_WPDB', 'wpdb' );
 
@@ -34,13 +34,13 @@ define( 'WP_SEO_VI_DB_TYPE_WPDB', 'wpdb' );
  * 初始化外掛資料庫與目錄
  */
 function wp_seo_vi_activate() {
-    // 確保資料目錄存在 (向後兼容)
+    // 確保資料目錄存在 (向後相容)
     if ( ! file_exists( WP_SEO_VI_DATA_DIR ) ) {
         wp_mkdir_p( WP_SEO_VI_DATA_DIR );
-        // 添加 .htaccess 文件防止直接訪問
+        // 添加 .htaccess 檔案防止直接訪問
         $htaccess_content = "Options -Indexes\ndeny from all";
         file_put_contents( WP_SEO_VI_DATA_DIR . '.htaccess', $htaccess_content );
-        // 添加 index.php 文件防止目錄列表
+        // 添加 index.php 檔案防止目錄列表
         $index_content = "<?php // Silence is golden.";
         file_put_contents( WP_SEO_VI_DATA_DIR . 'index.php', $index_content );
     }
@@ -158,7 +158,7 @@ function wp_seo_vi_show_migration_notice() {
     ?>
     <div class="notice notice-warning is-dismissible">
         <p>
-            <strong><?php _e( 'AI向量助手需要更新資料庫存儲方式', 'wp-seo-vector-importer' ); ?></strong>
+            <strong><?php _e( 'AI向量助手需要更新資料庫儲存方式', 'wp-seo-vector-importer' ); ?></strong>
         </p>
         <p>
             <?php _e( '為了避免外掛更新時資料丟失，我們建議您將資料從外掛目錄遷移到 WordPress 資料庫。這將使您的向量資料在外掛更新時保持安全。', 'wp-seo-vector-importer' ); ?>
@@ -199,13 +199,13 @@ function wp_seo_vi_ajax_dismiss_migration_notice() {
 add_action( 'wp_ajax_wp_seo_vi_dismiss_migration_notice', 'wp_seo_vi_ajax_dismiss_migration_notice' );
 
 /**
- * 載入外掛文件
+ * 載入外掛檔案
  */
 // 基本類別
 require_once WP_SEO_VI_PATH . 'admin/class-wp-seo-vi-admin-page.php';
 require_once WP_SEO_VI_PATH . 'includes/class-wp-seo-vi-openai-api.php';
 
-// 載入資料庫類別 (始終加載 Database 基類，以便 WP_Database 可以繼承它)
+// 載入資料庫類別 (始終載入 Database 基類，以便 WP_Database 可以繼承它)
 require_once WP_SEO_VI_PATH . 'includes/class-wp-seo-vi-database.php';
 require_once WP_SEO_VI_PATH . 'includes/class-wp-seo-vi-wp-database.php';
 

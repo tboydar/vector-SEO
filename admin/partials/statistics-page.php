@@ -3,7 +3,7 @@
  * 顯示Token使用統計頁面。
  */
 
-// 如果直接訪問此文件，中止執行
+// 如果直接訪問此檔案，中止執行
 if (!defined('WPINC')) {
     die;
 }
@@ -75,7 +75,7 @@ if (!defined('WPINC')) {
         </div>
     </div>
     
-    <!-- 詳細數據表 -->
+    <!-- 詳細資料表 -->
     <div class="wp-seo-vi-stats-details postbox">
         <h2 class="hndle"><span><?php _e('詳細使用記錄', 'wp-seo-vector-importer'); ?></span></h2>
         <div class="inside">
@@ -114,9 +114,9 @@ if (!defined('WPINC')) {
                 </table>
             <?php endif; ?>
             
-            <!-- 導出選項 -->
+            <!-- 匯出選項 -->
             <div class="wp-seo-vi-export-options" style="margin-top: 15px;">
-                <button id="wp-seo-vi-export-csv" class="button" data-period="<?php echo esc_attr($period); ?>"><?php _e('導出CSV', 'wp-seo-vector-importer'); ?></button>
+                <button id="wp-seo-vi-export-csv" class="button" data-period="<?php echo esc_attr($period); ?>"><?php _e('匯出CSV', 'wp-seo-vector-importer'); ?></button>
                 <span id="wp-seo-vi-export-status"></span>
             </div>
         </div>

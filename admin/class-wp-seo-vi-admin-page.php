@@ -50,8 +50,8 @@ class WP_SEO_VI_Admin_Page {
         add_action( 'wp_ajax_wp_seo_vi_clear_logs', [ $this, 'ajax_clear_logs' ] ); // AJAX handler for clearing logs
         add_action( 'wp_ajax_wp_seo_vi_process_batch', [ $this, 'ajax_process_batch' ] ); // AJAX handler for batch processing
         
-        // 註冊統計和設置頁面的AJAX處理器
-        add_action( 'wp_ajax_wp_seo_vi_export_report', [ $this, 'ajax_export_report' ] ); // AJAX處理導出報告
+        // 註冊統計和設定頁面的AJAX處理器
+        add_action( 'wp_ajax_wp_seo_vi_export_report', [ $this, 'ajax_export_report' ] ); // AJAX處理匯出報告
         add_action( 'wp_ajax_wp_seo_vi_cleanup_logs', [ $this, 'ajax_cleanup_logs' ] ); // AJAX處理清理舊的token使用記錄
         
         // 註冊重複文章比對的AJAX處理器
@@ -82,43 +82,43 @@ class WP_SEO_VI_Admin_Page {
             75                                                      // Position
         );
         
-        // 添加子菜單
+        // 添加子選單
         add_submenu_page(
-            'wp-seo-vector-importer',                              // 父菜單 slug
+            'wp-seo-vector-importer',                              // 父選單 slug
             __( '向量索引', 'wp-seo-vector-importer' ),             // 頁面標題
-            __( '向量索引', 'wp-seo-vector-importer' ),             // 菜單標題
+            __( '向量索引', 'wp-seo-vector-importer' ),             // 選單標題
             'manage_options',                                      // 權限
-            'wp-seo-vector-importer',                              // 菜單 slug（與父菜單相同，成為默認頁面）
+            'wp-seo-vector-importer',                              // 選單 slug（與父選單相同，成為預設頁面）
             [ $this, 'display_plugin_admin_page' ]                 // 顯示頁面的函數
         );
         
-        // 添加重複文章檢測子菜單
+        // 添加重複文章檢測子選單
         add_submenu_page(
-            'wp-seo-vector-importer',                              // 父菜單 slug
+            'wp-seo-vector-importer',                              // 父選單 slug
             __( '重複文章比對', 'wp-seo-vector-importer' ),          // 頁面標題
-            __( '重複文章比對', 'wp-seo-vector-importer' ),          // 菜單標題
+            __( '重複文章比對', 'wp-seo-vector-importer' ),          // 選單標題
             'manage_options',                                      // 權限
-            'wp-seo-vi-duplicate-check',                           // 菜單 slug
+            'wp-seo-vi-duplicate-check',                           // 選單 slug
             [ $this, 'display_duplicate_check_page' ]              // 顯示頁面的函數
         );
         
-        // 添加統計子菜單
+        // 添加統計子選單
         add_submenu_page(
-            'wp-seo-vector-importer',                              // 父菜單 slug
+            'wp-seo-vector-importer',                              // 父選單 slug
             __( 'Token 使用統計', 'wp-seo-vector-importer' ),        // 頁面標題
-            __( 'Token 使用統計', 'wp-seo-vector-importer' ),        // 菜單標題
+            __( 'Token 使用統計', 'wp-seo-vector-importer' ),        // 選單標題
             'manage_options',                                      // 權限
-            'wp-seo-vi-statistics',                                // 菜單 slug
+            'wp-seo-vi-statistics',                                // 選單 slug
             [ $this, 'display_statistics_page' ]                   // 顯示頁面的函數
         );
         
-        // 添加設置子菜單
+        // 添加設定子選單
         add_submenu_page(
-            'wp-seo-vector-importer',                              // 父菜單 slug
+            'wp-seo-vector-importer',                              // 父選單 slug
             __( 'API 設定', 'wp-seo-vector-importer' ),             // 頁面標題
-            __( 'API 設定', 'wp-seo-vector-importer' ),             // 菜單標題
+            __( 'API 設定', 'wp-seo-vector-importer' ),             // 選單標題
             'manage_options',                                      // 權限
-            'wp-seo-vi-settings',                                  // 菜單 slug
+            'wp-seo-vi-settings',                                  // 選單 slug
             [ $this, 'display_settings_page' ]                     // 顯示頁面的函數
         );
     }
@@ -147,10 +147,10 @@ class WP_SEO_VI_Admin_Page {
                 <p><strong><?php _e( '主要功能：', 'wp-seo-vector-importer' ); ?></strong></p>
                 <ul style="list-style-type: disc; margin-left: 20px;">
                     <li><?php _e( '將您的文章標題和全文內容轉換為向量資料，讓文章可以被更精準地理解', 'wp-seo-vector-importer' ); ?></li>
-                    <li><?php _e( '提供更貼近讀者需求的相關文章推薦', 'wp-seo-vector-importer' ); ?></li>
-                    <li><?php _e( '強化網站內搜尋功能，讓您的內容更容易被訪客找到', 'wp-seo-vector-importer' ); ?></li>
+                    <li><?php _e( '建立可用於內容相似度分析與重複文章比對的向量資料', 'wp-seo-vector-importer' ); ?></li>
+                    <li><?php _e( '作為後續語意搜尋或相關文章功能的資料基礎', 'wp-seo-vector-importer' ); ?></li>
                 </ul>
-                <p><strong><?php _e( '使用方式：', 'wp-seo-vector-importer' ); ?></strong> <?php _e( '輸入您的 OpenAI API Key，然後點擊「Import/Update All Posts」按鈕或選擇特定文章進行向量索引。處理完成後，您的文章就能被更聰明地搜尋和推薦。', 'wp-seo-vector-importer' ); ?></p>
+                <p><strong><?php _e( '使用方式：', 'wp-seo-vector-importer' ); ?></strong> <?php _e( '輸入您的 OpenAI API Key，然後點擊「Import/Update All Posts」按鈕或選擇特定文章進行向量索引。處理完成後，這些向量就能用於重複文章比對，並作為後續語意功能的資料基礎。', 'wp-seo-vector-importer' ); ?></p>
             </div>
 
             <!-- Nav tabs could go here if needed -->
@@ -160,7 +160,7 @@ class WP_SEO_VI_Admin_Page {
                 <h2><?php _e( 'OpenAI API Settings', 'wp-seo-vector-importer' ); ?></h2>
                 <form method="post" action="options.php" id="wp-seo-vi-settings-form">
                     <?php
-                    // 使用自定义nonce名称避免与其他表单冲突
+                    // 使用自訂 nonce 名稱避免與其他表單衝突
                     $nonce_field_name = 'wp_seo_vi_options_nonce';
                     echo '<input type="hidden" name="_wpnonce" id="' . $nonce_field_name . '" value="' . wp_create_nonce('wp_seo_vi_options_group-options') . '" />';
                     echo '<input type="hidden" name="_wp_http_referer" value="' . esc_attr(wp_unslash($_SERVER['REQUEST_URI'])) . '" />';
@@ -526,7 +526,7 @@ class WP_SEO_VI_Admin_Page {
             }
             $categories_json = wp_json_encode($category_names);
             
-            // 保存到資料庫
+            // 儲存到資料庫
             $save_result = $this->db->insert_or_update_vector( $post_id, $vector_json, $post_url, $categories_json );
             if ( $save_result ) {
                 $results['success']++;
@@ -659,16 +659,16 @@ class WP_SEO_VI_Admin_Page {
         $period = isset($_GET['period']) ? sanitize_text_field($_GET['period']) : 'month';
         $limit = isset($_GET['limit']) ? intval($_GET['limit']) : 12;
         
-        // 獲取統計數據
+        // 獲取統計資料
         $statistics = $this->db->get_usage_statistics($period, $limit);
         $current_month_stats = $this->db->get_current_month_usage();
         
-        // 如果返回false或空陣列，設置一個默認的空數據
+        // 如果返回false或空陣列，設定一個預設的空資料
         if ($current_month_stats === false) {
             $current_month_stats = ['total_tokens' => 0, 'total_cost' => 0];
         }
         
-        // 獲取預算設置
+        // 獲取預算設定
         $budget_limit = floatval($this->db->get_setting('budget_limit', '0'));
         
         // 載入統計頁面模板
@@ -686,32 +686,32 @@ class WP_SEO_VI_Admin_Page {
         
         // 處理表單提交
         if (isset($_POST['wp_seo_vi_settings_submit']) && check_admin_referer('wp_seo_vi_settings_nonce')) {
-            // 處理和保存設置
-            // 1. 向量嵌入設置
+            // 處理和儲存設定
+            // 1. 向量嵌入設定
             $token_rate = isset($_POST['wp_seo_vi_token_rate']) ? floatval($_POST['wp_seo_vi_token_rate']) : 0.15;
             $batch_size = isset($_POST['wp_seo_vi_batch_size']) ? intval($_POST['wp_seo_vi_batch_size']) : 5;
             
-            // 2. GPT-4o-mini設置
+            // 2. GPT-4o-mini設定
             $use_batch_api = isset($_POST['wp_seo_vi_use_batch_api']) ? 'yes' : 'no';
             $duplicate_threshold = isset($_POST['wp_seo_vi_duplicate_threshold']) ? floatval($_POST['wp_seo_vi_duplicate_threshold']) : 0.7;
             $duplicate_model = isset($_POST['wp_seo_vi_duplicate_model']) ? sanitize_text_field($_POST['wp_seo_vi_duplicate_model']) : 'vector';
             
-            // 3. 預算控制設置
+            // 3. 預算控制設定
             $budget_limit = isset($_POST['wp_seo_vi_budget_limit']) ? floatval($_POST['wp_seo_vi_budget_limit']) : 0;
             $enforce_budget_limit = isset($_POST['wp_seo_vi_enforce_budget_limit']) ? 'yes' : 'no';
             
-            // 保存基本設置到WordPress選項
+            // 儲存基本設定到WordPress選項
             update_option('wp_seo_vi_token_rate', $token_rate);
             update_option('wp_seo_vi_budget_limit', $budget_limit);
             update_option('wp_seo_vi_enforce_budget_limit', $enforce_budget_limit);
             update_option('wp_seo_vi_batch_size', $batch_size);
             
-            // 保存GPT-4o-mini設置
+            // 儲存GPT-4o-mini設定
             update_option('wp_seo_vi_use_batch_api', $use_batch_api);
             update_option('wp_seo_vi_duplicate_threshold', $duplicate_threshold);
             update_option('wp_seo_vi_duplicate_model', $duplicate_model);
             
-            // 同時更新數據庫中的設置
+            // 同時更新資料庫中的設定
             $this->db->update_setting('token_rate', $token_rate);
             $this->db->update_setting('budget_limit', $budget_limit);
             $this->db->update_setting('enforce_budget_limit', $enforce_budget_limit);
@@ -720,21 +720,21 @@ class WP_SEO_VI_Admin_Page {
             $this->db->update_setting('duplicate_threshold', $duplicate_threshold);
             $this->db->update_setting('duplicate_model', $duplicate_model);
             
-            // 顯示成功消息
+            // 顯示成功訊息
             add_settings_error(
                 'wp_seo_vi_settings',
                 'settings_updated',
-                __('設定已成功保存。', 'wp-seo-vector-importer'),
+                __('設定已成功儲存。', 'wp-seo-vector-importer'),
                 'updated'
             );
         }
         
-        // 載入設置頁面模板
+        // 載入設定頁面模板
         include(WP_SEO_VI_PATH . 'admin/partials/settings-page.php');
     }
     
     /**
-     * 更新管理資產載入邏輯，包括統計頁面和設置頁面的腳本和樣式
+     * 更新管理資產載入邏輯，包括統計頁面和設定頁面的腳本和樣式
      * 
      * @param string $hook 當前管理頁面的鉤子
      */
@@ -754,7 +754,7 @@ class WP_SEO_VI_Admin_Page {
             wp_send_json_error(__('無效的檢查ID。', 'wp-seo-vector-importer'));
         }
         
-        // 刪除比對記錄及相關數據
+        // 刪除比對記錄及相關資料
         $delete_result = $this->db->delete_duplicate_check($check_id);
         
         if ($delete_result) {
@@ -828,15 +828,15 @@ class WP_SEO_VI_Admin_Page {
             wp_send_json_error(__('相似度閾值必須介於0.5和1.0之間。', 'wp-seo-vector-importer'));
         }
         
-        // 創建一個新的檢測記錄
+        // 建立一個新的檢測記錄
         $batch_id = uniqid('secondary_check_');
         $check_id = $this->db->create_duplicate_check($threshold, $model, $batch_id);
         
         if (!$check_id) {
-            wp_send_json_error(__('無法創建檢測記錄。', 'wp-seo-vector-importer'));
+            wp_send_json_error(__('無法建立檢測記錄。', 'wp-seo-vector-importer'));
         }
         
-        // 設置當前檢測的暫存
+        // 設定當前檢測的暫存
         set_transient('wp_seo_vi_current_check_id', $check_id, 3600);
         
         wp_send_json_success([
@@ -905,7 +905,7 @@ class WP_SEO_VI_Admin_Page {
     }
 
     /**
-     * AJAX 處理：保存資料庫類型設定
+     * AJAX 處理：儲存資料庫類型設定
      */
     public function ajax_save_db_type() {
         check_ajax_referer('wp_seo_vi_db_type_nonce', 'nonce');
@@ -921,7 +921,7 @@ class WP_SEO_VI_Admin_Page {
             // 更新設定
             update_option('wp_seo_vi_db_type', $db_type);
             
-            // 設置遷移提示
+            // 設定遷移提示
             if ($db_type === WP_SEO_VI_DB_TYPE_WPDB && wp_seo_vi_needs_migration()) {
                 add_option('wp_seo_vi_show_migration_notice', '1');
                 wp_send_json_success(__('資料庫類型已更新為 WordPress 資料庫。請在遷移標籤中遷移您的資料。', 'wp-seo-vector-importer'));
@@ -970,7 +970,7 @@ class WP_SEO_VI_Admin_Page {
             // 移除遷移提示
             delete_option('wp_seo_vi_show_migration_notice');
             
-            // 計算統計數據
+            // 計算統計資料
             $total_records = 0;
             $records_migrated = 0;
             $table_stats = array();
@@ -1020,7 +1020,7 @@ class WP_SEO_VI_Admin_Page {
             'errors' => $result['errors']
         );
         
-        // 保存已處理的表
+        // 儲存已處理的表
         set_transient('wp_seo_vi_migration_processed_tables', $processed_tables, HOUR_IN_SECONDS);
         
         // 計算進度
@@ -1036,7 +1036,7 @@ class WP_SEO_VI_Admin_Page {
     }
 
     public function enqueue_admin_assets($hook) {
-        // 判斷是否為插件頁面
+        // 判斷是否為外掛頁面
         $plugin_pages = [
             'toplevel_page_wp-seo-vector-importer',
             'seo-vector-importer_page_wp-seo-vi-statistics',
@@ -1075,7 +1075,7 @@ class WP_SEO_VI_Admin_Page {
                 true
             );
             
-            // 將統計數據傳遞給JavaScript
+            // 將統計資料傳遞給JavaScript
             $period = isset($_GET['period']) ? sanitize_text_field($_GET['period']) : 'month';
             $statistics = $this->db->get_usage_statistics($period, isset($_GET['limit']) ? intval($_GET['limit']) : 12);
             
@@ -1098,7 +1098,7 @@ class WP_SEO_VI_Admin_Page {
                 }
             }
             
-            // 反轉數據，使其按時間順序顯示
+            // 反轉資料，使其按時間順序顯示
             $chart_labels = array_reverse($chart_labels);
             $token_data = array_reverse($token_data);
             $cost_data = array_reverse($cost_data);
@@ -1114,16 +1114,16 @@ class WP_SEO_VI_Admin_Page {
                     'period' => $period
                 ],
                 'messages' => [
-                    'exportSuccess' => __('導出成功！正在下載文件...', 'wp-seo-vector-importer'),
-                    'exportError' => __('導出失敗：', 'wp-seo-vector-importer'),
+                    'exportSuccess' => __('匯出成功！正在下載檔案...', 'wp-seo-vector-importer'),
+                    'exportError' => __('匯出失敗：', 'wp-seo-vector-importer'),
                     'cleanupSuccess' => __('舊的使用記錄已清理！', 'wp-seo-vector-importer'),
                     'cleanupError' => __('清理失敗：', 'wp-seo-vector-importer'),
-                    'confirmCleanup' => __('確定要清理90天以前的過期資料嗎？此操作無法撤消。', 'wp-seo-vector-importer')
+                    'confirmCleanup' => __('確定要清理90天以前的過期資料嗎？此操作無法撤銷。', 'wp-seo-vector-importer')
                 ]
             ]);
         }
         
-        // 設置頁面
+        // 設定頁面
         if ($hook === 'seo-vector-importer_page_wp-seo-vi-settings') {
             wp_enqueue_script(
                 'wp-seo-vi-settings',
@@ -1141,7 +1141,7 @@ class WP_SEO_VI_Admin_Page {
                 'messages' => [
                     'cleanupSuccess' => __('舊的使用記錄已清理！', 'wp-seo-vector-importer'),
                     'cleanupError' => __('清理失敗：', 'wp-seo-vector-importer'),
-                    'confirmCleanup' => __('確定要清理90天之前的使用記錄嗎？此操作無法撤消。', 'wp-seo-vector-importer'),
+                    'confirmCleanup' => __('確定要清理90天之前的使用記錄嗎？此操作無法撤銷。', 'wp-seo-vector-importer'),
                     // 資料庫類型相關
                     'selectDbType' => __('請選擇資料庫類型。', 'wp-seo-vector-importer'),
                     'dbTypeError' => __('更新資料庫類型失敗：', 'wp-seo-vector-importer'),
@@ -1226,11 +1226,11 @@ class WP_SEO_VI_Admin_Page {
                 'delete_vector_text' => __('刪除向量', 'wp-seo-vector-importer'),
                 'deleted_text' => __('已刪除', 'wp-seo-vector-importer'),
                 'no_posts_found_text' => __('未找到要處理的文章。', 'wp-seo-vector-importer'),
-                'start_batch_text' => __('開始批量處理...', 'wp-seo-vector-importer'),
+                'start_batch_text' => __('開始批次處理...', 'wp-seo-vector-importer'),
                 'prepare_process_text' => __('正在準備處理文章...', 'wp-seo-vector-importer'),
-                'api_key_required_text' => __('請先輸入並保存您的 OpenAI API Key。', 'wp-seo-vector-importer'),
-                'batch_confirm_text' => __('這將為表中顯示的所有 %d 篇文章導入/更新向量。繼續？', 'wp-seo-vector-importer'),
-                'processing_complete_text' => __('處理完成！刷新頁面以查看更新的向量狀態？', 'wp-seo-vector-importer'),
+                'api_key_required_text' => __('請先輸入並儲存您的 OpenAI API Key。', 'wp-seo-vector-importer'),
+                'batch_confirm_text' => __('這將為表中顯示的所有 %d 篇文章匯入/更新向量。繼續？', 'wp-seo-vector-importer'),
+                'processing_complete_text' => __('處理完成！重新整理頁面以查看更新的向量狀態？', 'wp-seo-vector-importer'),
                 'select_posts_text' => __('請至少選擇一篇文章。', 'wp-seo-vector-importer'),
                 'no_errors_text' => __('尚無錯誤記錄。', 'wp-seo-vector-importer'),
                 'batch_size' => intval($this->db->get_setting('batch_size', '5'))
@@ -1239,7 +1239,7 @@ class WP_SEO_VI_Admin_Page {
     }
     
     /**
-     * AJAX處理函數：導出統計數據為CSV
+     * AJAX處理函數：匯出統計資料為CSV
      */
     public function ajax_export_report() {
         check_ajax_referer('wp_seo_vi_export_nonce', 'nonce');
@@ -1251,10 +1251,10 @@ class WP_SEO_VI_Admin_Page {
         $period = isset($_POST['period']) ? sanitize_text_field($_POST['period']) : 'month';
         $format = isset($_POST['format']) ? sanitize_text_field($_POST['format']) : 'csv';
         
-        $statistics = $this->db->get_usage_statistics($period, 100); // 獲取更多數據用於報告
+        $statistics = $this->db->get_usage_statistics($period, 100); // 獲取更多資料用於報告
         
         if (empty($statistics)) {
-            wp_send_json_error(__('沒有可用的統計數據。', 'wp-seo-vector-importer'));
+            wp_send_json_error(__('沒有可用的統計資料。', 'wp-seo-vector-importer'));
         }
         
         if ($format === 'csv') {
@@ -1283,7 +1283,7 @@ class WP_SEO_VI_Admin_Page {
                 'filename' => "openai-usage-{$period}-" . date('Y-m-d') . ".csv"
             ]);
         } else {
-            wp_send_json_error(__('不支持的導出格式。', 'wp-seo-vector-importer'));
+            wp_send_json_error(__('不支援的匯出格式。', 'wp-seo-vector-importer'));
         }
     }
     
@@ -1299,7 +1299,7 @@ class WP_SEO_VI_Admin_Page {
         
         $days_to_keep = isset($_POST['days']) ? intval($_POST['days']) : 90;
         if ($days_to_keep < 30) {
-            $days_to_keep = 30; // 最少保留30天的數據
+            $days_to_keep = 30; // 最少保留30天的資料
         }
         
         $cleanup_result = $this->db->cleanup_old_token_logs($days_to_keep);
@@ -1320,7 +1320,7 @@ class WP_SEO_VI_Admin_Page {
             wp_die(__('您沒有足夠權限訪問此頁面。', 'wp-seo-vector-importer'));
         }
         
-        // 獲取設置
+        // 獲取設定
         $similarity_threshold = floatval($this->db->get_setting('duplicate_threshold', '0.7'));
         $comparison_model = $this->db->get_setting('duplicate_model', 'vector'); // 'vector' 或 'gpt'
         
@@ -1349,22 +1349,22 @@ class WP_SEO_VI_Admin_Page {
             wp_send_json_error(__('相似度閾值必須介於0.5和1.0之間。', 'wp-seo-vector-importer'));
         }
         
-        // 獲取所有向量數據
+        // 獲取所有向量資料
         $all_vectors_data = $this->db->get_all_vectors(PHP_INT_MAX); // 獲取所有向量
         
         if (empty($all_vectors_data) || count($all_vectors_data) < 2) {
             wp_send_json_error(__('資料庫中需要至少兩篇文章的向量才能進行比對。', 'wp-seo-vector-importer'));
         }
         
-        // 創建一個新的檢測記錄
+        // 建立一個新的檢測記錄
         $batch_id = uniqid('dup_check_');
         $check_id = $this->db->create_duplicate_check($threshold, $model, $batch_id);
         
         if (!$check_id) {
-            wp_send_json_error(__('無法創建檢測記錄。', 'wp-seo-vector-importer'));
+            wp_send_json_error(__('無法建立檢測記錄。', 'wp-seo-vector-importer'));
         }
         
-        // 準備要傳遞給批次處理的數據
+        // 準備要傳遞給批次處理的資料
         $post_ids = array_column($all_vectors_data, 'post_id');
         
         wp_send_json_success([
@@ -1422,7 +1422,7 @@ class WP_SEO_VI_Admin_Page {
         // 獲取當前批次處理的文章ID
         $current_post_id = $post_ids[$current_index];
         
-        // 獲取所有向量數據（可以考慮優化，只獲取需要的）
+        // 獲取所有向量資料（可以考慮優化，只獲取需要的）
         $all_vectors_data = $this->db->get_all_vectors(PHP_INT_MAX);
         $vectors_map = [];
         foreach ($all_vectors_data as $data) {
@@ -1485,7 +1485,7 @@ class WP_SEO_VI_Admin_Page {
                         $text1 = $current_post->post_title . "\n\n" . strip_shortcodes(strip_tags($current_post->post_content));
                         $text2 = $compare_post->post_title . "\n\n" . strip_shortcodes(strip_tags($compare_post->post_content));
                         
-                        // 創建API實例
+                        // 建立API實例
                         $api_key = get_option('wp_seo_vi_openai_api_key', '');
                         if (empty($api_key)) {
                             // 如果沒有API key，使用向量相似度結果
@@ -1493,7 +1493,7 @@ class WP_SEO_VI_Admin_Page {
                         } else {
                             $openai_api = new WP_SEO_VI_OpenAI_API($api_key);
                             
-                            // 使用批處理標識
+                            // 使用批次處理識別碼
                             $use_batch_api = $this->db->get_setting('use_batch_api', 'no') === 'yes';
                             $batch_id_for_gpt = $use_batch_api ? $batch_id : null;
                             
@@ -1529,7 +1529,7 @@ class WP_SEO_VI_Admin_Page {
                     $text1 = $current_post->post_title . "\n\n" . strip_shortcodes(strip_tags($current_post->post_content));
                     $text2 = $compare_post->post_title . "\n\n" . strip_shortcodes(strip_tags($compare_post->post_content));
                     
-                    // 創建 API 實例
+                    // 建立 API 實例
                     $api_key = get_option('wp_seo_vi_openai_api_key', '');
                     if (empty($api_key)) {
                         // 如果沒有 API key，退回到向量相似度
@@ -1537,7 +1537,7 @@ class WP_SEO_VI_Admin_Page {
                     } else {
                         $openai_api = new WP_SEO_VI_OpenAI_API($api_key);
                         
-                        // 使用批處理標識
+                        // 使用批次處理識別碼
                         $use_batch_api = $this->db->get_setting('use_batch_api', 'no') === 'yes';
                         $batch_id_for_gpt = $use_batch_api ? $batch_id : null;
                         
@@ -1574,7 +1574,7 @@ class WP_SEO_VI_Admin_Page {
             // if ($processed_pairs % 50 == 0) { usleep(10000); }
         }
         
-        // 如果找到重複項，將它們與當前文章一起保存為一個組
+        // 如果找到重複項，將它們與當前文章一起儲存為一個組
         if (!empty($duplicates)) {
             $group_articles = [];
             $current_post_info = get_post($current_post_id);

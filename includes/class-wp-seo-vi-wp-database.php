@@ -58,7 +58,7 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
     }
 
     /**
-     * 初始化資料庫架構（如果資料表不存在則創建）。
+     * 初始化資料庫架構（如果資料表不存在則建立）。
      *
      * @return bool 成功時返回 true，失敗時返回 false。
      */
@@ -181,15 +181,15 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
         dbDelta($sql);
         $success = $success && !empty($this->wpdb->last_error);
 
-        // 初始化默認設定（如果表是新創建的）
+        // 初始化預設設定（如果表是新建立的）
         $settings_count = $this->wpdb->get_var("SELECT COUNT(*) FROM {$this->tables['usage_settings']}");
         if ($settings_count == 0) {
             $default_settings = array(
-                array('token_rate', '0.15', current_time('mysql', 1)), // text-embedding-3-small的默認費率
+                array('token_rate', '0.15', current_time('mysql', 1)), // text-embedding-3-small的預設費率
                 array('budget_limit', '0', current_time('mysql', 1)), // 0 表示無限制
                 array('enable_alerts', 'no', current_time('mysql', 1)),
                 array('alert_threshold', '80', current_time('mysql', 1)), // 預算警報閾值，百分比
-                array('batch_size', '5', current_time('mysql', 1)) // 批處理大小
+                array('batch_size', '5', current_time('mysql', 1)) // 批次處理大小
             );
             
             foreach ($default_settings as $setting) {
@@ -502,11 +502,11 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
     }
 
     /**
-     * 獲取使用統計數據。
+     * 獲取使用統計資料。
      *
      * @param string $period 時間週期 ('day', 'month', 'year')。
      * @param int $limit 限制結果數量。
-     * @return array|false 統計數據陣列或失敗時返回 false。
+     * @return array|false 統計資料陣列或失敗時返回 false。
      */
     public function get_usage_statistics($period = 'month', $limit = 30) {
         $query = '';
@@ -592,8 +592,8 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
      * 獲取設定值。
      *
      * @param string $setting_name 設定名稱。
-     * @param mixed $default_value 默認值（找不到時返回）。
-     * @return mixed 設定值或默認值。
+     * @param mixed $default_value 預設值（找不到時返回）。
+     * @return mixed 設定值或預設值。
      */
     public function get_setting($setting_name, $default_value = '') {
         $query = $this->wpdb->prepare(
@@ -685,7 +685,7 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
      * 獲取批次處理的 token 統計。
      *
      * @param string $batch_id 批次處理 ID。
-     * @return array|false 批次處理的統計數據，或失敗時返回 false。
+     * @return array|false 批次處理的統計資料，或失敗時返回 false。
      */
     public function get_batch_statistics($batch_id) {
         if (empty($batch_id)) {
@@ -812,7 +812,7 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
     }
     
     /**
-     * 創建一個新的重複檢測記錄
+     * 建立一個新的重複檢測記錄
      *
      * @param float $threshold 相似度閾值
      * @param string $model_used 使用的模型
@@ -1031,7 +1031,7 @@ class WP_SEO_VI_WP_Database extends WP_SEO_VI_Database {
     public function is_budget_exceeded($additional_cost = 0) {
         $budget_limit = floatval($this->get_setting('budget_limit', '0'));
         
-        // 如果沒有設置預算限制，則不會超過
+        // 如果沒有設定預算限制，則不會超過
         if ($budget_limit <= 0) {
             return false;
         }

@@ -4,7 +4,7 @@
 (function($) {
     'use strict';
     
-    // 全局變量，用於取消和重新比對功能
+    // 全域變數，用於取消和重新比對功能
     let isCancelled = false;
     let isProcessing = false;
     let currentCheckId = null;
@@ -65,7 +65,7 @@
         $(document).on('click', '.wp-seo-vi-view-result-btn', function() {
             const checkId = $(this).data('check-id');
             loadCheckResult(checkId);
-            // 保存當前檢查ID，用於可能的二次比對
+            // 儲存當前檢查ID，用於可能的二次比對
             currentCheckId = checkId;
         });
         
@@ -89,7 +89,7 @@
      * 開始重複文章比對
      */
     function startDuplicateCheck() {
-        // 獲取設置
+        // 獲取設定
         const threshold = $('#wp-seo-vi-similarity-threshold').val();
         const model = $('#wp-seo-vi-comparison-model').val();
         
@@ -145,10 +145,10 @@
      * 處理批次比對
      */
     function processBatch(data) {
-        // 顯示初始進度消息
+        // 顯示初始進度訊息
         $('#wp-seo-vi-progress-status').text(data.message);
         
-        // 準備批次處理數據
+        // 準備批次處理資料
         const batchData = {
             check_id: data.check_id,
             batch_id: data.batch_id,
@@ -171,11 +171,11 @@
      */
     function cancelDuplicateCheck() {
         if (confirm(wpSeoViDuplicate.cancel_confirm_text)) {
-            // 設置取消標記
+            // 設定取消標記
             isCancelled = true;
             isProcessing = false;
             
-            // 更新界面狀態
+            // 更新介面狀態
             $('#wp-seo-vi-progress-status').text(wpSeoViDuplicate.cancelling_text);
             $('#wp-seo-vi-cancel-check').prop('disabled', true);
             
@@ -193,7 +193,7 @@
                     $('#wp-seo-vi-start-check').prop('disabled', false);
                     $('#wp-seo-vi-cancel-check').hide();
                     
-                    // 刷新歷史記錄
+                    // 重新整理歷史記錄
                     refreshCheckHistory();
                 }
             });
@@ -211,7 +211,7 @@
             return;
         }
         
-        // 獲取設置
+        // 獲取設定
         const threshold = $('#wp-seo-vi-similarity-threshold').val();
         
         // 重置取消狀態
@@ -265,7 +265,7 @@
     function processBatchStep(batchData) {
         // 檢查是否已取消
         if (isCancelled) {
-            // 重置界面狀態
+            // 重置介面狀態
             $('#wp-seo-vi-progress-status').text(wpSeoViDuplicate.cancelled_text);
             $('#wp-seo-vi-start-check').prop('disabled', false);
             $('#wp-seo-vi-cancel-check').hide();
@@ -292,7 +292,7 @@
                     const progressPercent = response.data.progress + '%';
                     $('#wp-seo-vi-progress-bar').css('width', progressPercent).text(progressPercent);
                     
-                    // 更新狀態消息
+                    // 更新狀態訊息
                     $('#wp-seo-vi-progress-status').text(response.data.message);
                     
                     if (response.data.done) {
@@ -330,15 +330,15 @@
         // 重新啟用開始按鈕
         $('#wp-seo-vi-start-check').prop('disabled', false);
         
-        // 加載檢測結果
+        // 載入檢測結果
         loadCheckResult(checkId);
         
-        // 刷新歷史記錄
+        // 重新整理歷史記錄
         refreshCheckHistory();
     }
     
     /**
-     * 加載檢測結果
+     * 載入檢測結果
      */
     function loadCheckResult(checkId) {
         // 顯示載入中狀態
@@ -379,7 +379,7 @@
         // 清空結果容器
         resultsContainer.empty();
         
-        // 添加檢查信息頭部
+        // 添加檢查資訊頭部
         const headerHtml = `
             <div class="wp-seo-vi-result-header" style="margin-bottom: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #2271b1;">
                 <h3 style="margin-top: 0;">${wpSeoViDuplicate.check_result_title}</h3>
@@ -416,7 +416,7 @@
         
         // 遍歷每個重複文章組
         groups.forEach(function(group, groupIndex) {
-            // 創建文章組容器
+            // 建立文章組容器
             const groupHtml = groupTemplate
                 .replace('{groupNumber}', groupIndex + 1)
                 .replace('{articleCount}', group.length);
@@ -433,7 +433,7 @@
                 const similarityText = article.similarity_score !== undefined && article.similarity_score !== null ? 
                     parseFloat(article.similarity_score * 100).toFixed(1) + '%' : '100%';
                 
-                // 創建文章編輯連結
+                // 建立文章編輯連結
                 const editUrl = '/wp-admin/post.php?post=' + article.post_id + '&action=edit';
                 
                 // 確保文章URL正確
@@ -445,7 +445,7 @@
                     postUrl = window.location.origin + postUrl;
                 }
                 
-                // 創建文章列表項
+                // 建立文章列表項
                 const articleHtml = articleTemplate
                     .replace(/{postId}/g, article.post_id)
                     .replace(/{postTitle}/g, article.post_title || 'Untitled')
@@ -480,7 +480,7 @@
             // 將文章組添加到結果容器
             resultsContainer.append(groupElement);
             
-            // 默認展開第一個組
+            // 預設展開第一個組
             if (groupIndex === 0) {
                 const header = groupElement.find('.wp-seo-vi-group-header');
                 const content = groupElement.find('.wp-seo-vi-group-content');
@@ -516,7 +516,7 @@
                             $('#wp-seo-vi-progress-bar').css('width', '100%').text('100%');
                             $('#wp-seo-vi-progress-status').text(wpSeoViDuplicate.check_complete_text);
                             
-                            // 刷新歷史記錄
+                            // 重新整理歷史記錄
                             refreshCheckHistory();
                             
                             // 重新啟用開始按鈕
@@ -579,7 +579,7 @@
     }
     
     /**
-     * 刷新檢查歷史記錄
+     * 重新整理檢查歷史記錄
      */
     function refreshCheckHistory() {
         $.ajax({

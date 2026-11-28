@@ -3,7 +3,7 @@
  * 顯示OpenAI API設定頁面。
  */
 
-// 如果直接訪問此文件，中止執行
+// 如果直接訪問此檔案，中止執行
 if (!defined('WPINC')) {
     die;
 }
@@ -14,7 +14,7 @@ $budget_limit = get_option('wp_seo_vi_budget_limit', '0');
 $enforce_budget_limit = get_option('wp_seo_vi_enforce_budget_limit', 'no');
 $batch_size = get_option('wp_seo_vi_batch_size', '5');
 
-// 顯示設置錯誤/更新信息
+// 顯示設定錯誤/更新資訊
 settings_errors('wp_seo_vi_settings');
 
 // 檢查是否需要資料遷移
@@ -75,7 +75,7 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
                             <span id="hybrid-threshold-value"><?php echo esc_html(get_option('wp_seo_vi_hybrid_threshold_reduction', '0.25')); ?></span>
                             <p class="description">
                                 <?php _e('設定智慧模式中預篩選閾值比最終閾值低多少。值越大，預篩選越寬鬆，越不會遺漏相似文章，但GPT比對次數越多。', 'wp-seo-vector-importer'); ?><br>
-                                <?php _e('推薦設置：0.25', 'wp-seo-vector-importer'); ?>
+                                <?php _e('推薦設定：0.25', 'wp-seo-vector-importer'); ?>
                             </p>
                         </td>
                     </tr>
@@ -86,7 +86,7 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
         <div class="wp-seo-vi-settings-section postbox">
             <h2 class="hndle"><span><?php _e('GPT-4o-mini 設定', 'wp-seo-vector-importer'); ?></span></h2>
             <div class="inside">
-                <p><?php _e('這些設置用於重複文章比對功能中的GPT-4o-mini模型', 'wp-seo-vector-importer'); ?></p>
+                <p><?php _e('這些設定用於重複文章比對功能中的GPT-4o-mini模型', 'wp-seo-vector-importer'); ?></p>
                 <table class="form-table">
                     <tr>
                         <th scope="row"><?php _e('啟用批次處理API', 'wp-seo-vector-importer'); ?></th>
@@ -139,7 +139,7 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
                         <th scope="row"><label for="wp_seo_vi_budget_limit"><?php _e('月度預算上限 (USD)', 'wp-seo-vector-importer'); ?></label></th>
                         <td>
                             <input type="number" id="wp_seo_vi_budget_limit" name="wp_seo_vi_budget_limit" value="<?php echo esc_attr($budget_limit); ?>" step="0.01" min="0" class="regular-text">
-                            <p class="description"><?php _e('設置為0表示無限制，否則到達預算上限時將停止API請求', 'wp-seo-vector-importer'); ?></p>
+                            <p class="description"><?php _e('設定為0表示無限制，否則到達預算上限時將停止API請求', 'wp-seo-vector-importer'); ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -159,19 +159,19 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
         </div>
         
         <div class="wp-seo-vi-settings-section postbox">
-            <h2 class="hndle"><span><?php _e('數據管理', 'wp-seo-vector-importer'); ?></span></h2>
+            <h2 class="hndle"><span><?php _e('資料管理', 'wp-seo-vector-importer'); ?></span></h2>
             <div class="inside">
-                <p><?php _e('這些選項可以幫助管理插件收集的數據。請謹慎使用，因為一些操作無法撤消。', 'wp-seo-vector-importer'); ?></p>
+                <p><?php _e('這些選項可以幫助管理外掛收集的資料。請謹慎使用，因為一些操作無法撤銷。', 'wp-seo-vector-importer'); ?></p>
                 
                 <button type="button" id="wp-seo-vi-cleanup-logs" class="button button-secondary">
                     <?php _e('清理過期資料', 'wp-seo-vector-importer'); ?>
                 </button>
                 <span id="wp-seo-vi-cleanup-status" style="margin-left: 10px;"></span>
-                <p class="description"><?php _e('僅保留近90天的數據資料', 'wp-seo-vector-importer'); ?></p>
+                <p class="description"><?php _e('僅保留近90天的資料資料', 'wp-seo-vector-importer'); ?></p>
             </div>
         </div>
         
-        <?php submit_button(__('保存設定', 'wp-seo-vector-importer')); ?>
+        <?php submit_button(__('儲存設定', 'wp-seo-vector-importer')); ?>
     </form>
 
     <?php elseif ($current_tab === 'migration'): ?>
@@ -182,7 +182,7 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
             <p>
                 <strong><?php _e('目前使用的資料庫類型：', 'wp-seo-vector-importer'); ?></strong>
                 <?php if ($db_type === WP_SEO_VI_DB_TYPE_SQLITE): ?>
-                    <span class="wp-seo-vi-db-type-sqlite"><?php _e('SQLite（存儲在外掛目錄）', 'wp-seo-vector-importer'); ?></span>
+                    <span class="wp-seo-vi-db-type-sqlite"><?php _e('SQLite（儲存在外掛目錄）', 'wp-seo-vector-importer'); ?></span>
                 <?php else: ?>
                     <span class="wp-seo-vi-db-type-wpdb"><?php _e('WordPress 資料庫', 'wp-seo-vector-importer'); ?></span>
                 <?php endif; ?>
@@ -221,7 +221,7 @@ $current_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
                     <p class="description"><?php _e('使用 SQLite 資料庫儲存在外掛目錄中，在外掛更新時可能會遺失資料。', 'wp-seo-vector-importer'); ?></p>
                 </fieldset>
                 
-                <?php submit_button(__('保存資料庫設定', 'wp-seo-vector-importer')); ?>
+                <?php submit_button(__('儲存資料庫設定', 'wp-seo-vector-importer')); ?>
             </form>
         </div>
     </div>
@@ -323,7 +323,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // 當強制執行預算限制時，確保預算限制不為0
     document.getElementById('wp_seo_vi_enforce_budget_limit').addEventListener('change', function() {
         if (this.checked && parseFloat(document.getElementById('wp_seo_vi_budget_limit').value) <= 0) {
-            alert('<?php _e('要強制執行預算限制，請先設置有效的預算上限。', 'wp-seo-vector-importer'); ?>');
+            alert('<?php _e('要強制執行預算限制，請先設定有效的預算上限。', 'wp-seo-vector-importer'); ?>');
             this.checked = false;
         }
     });

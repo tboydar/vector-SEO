@@ -246,7 +246,7 @@ jQuery(document).ready(function($) {
         });
     }
 
-    // 處理批量刪除向量
+    // 處理批次刪除向量
     function processBatchDelete(postIds, position, total) {
         if (position >= total) {
             // 所有向量已刪除
@@ -255,9 +255,9 @@ jQuery(document).ready(function($) {
             $('#wp-seo-vi-batch-action-status').text('所有選定的向量已成功刪除').css('color', 'green');
             $('#doaction, #doaction2').prop('disabled', false);
             
-            // 詢問是否刷新頁面
+            // 詢問是否重新整理頁面
             setTimeout(function() {
-                if (confirm('刪除完成！刷新頁面以查看更新的狀態？')) {
+                if (confirm('刪除完成！重新整理頁面以查看更新的狀態？')) {
                     window.location.reload();
                 }
             }, 1000);
@@ -286,7 +286,7 @@ jQuery(document).ready(function($) {
                 processBatchDelete(postIds, position + 1, total);
             },
             error: function(jqXHR, textStatus, errorThrown) {
-                console.error("批量刪除向量錯誤:", textStatus, errorThrown, "文章 ID:", postId);
+                console.error("批次刪除向量錯誤:", textStatus, errorThrown, "文章 ID:", postId);
                 // 即使有錯誤也繼續處理下一個
                 processBatchDelete(postIds, position + 1, total);
             }
@@ -313,44 +313,44 @@ jQuery(document).ready(function($) {
             
         if (action === 'bulk_update_vector') {
             if (confirm(wpSeoVi.confirm_bulk_update)) {
-                // 使用現有的 processBatch 函數處理批量更新
+                // 使用現有的 processBatch 函數處理批次更新
                 var $statusSpan = $('#wp-seo-vi-batch-action-status');
                 var $progressBar = $('#wp-seo-vi-progress-bar');
                 var $progressContainer = $('#wp-seo-vi-progress-bar-container');
                 var $progressStatus = $('#wp-seo-vi-progress-status');
                 
-                // 檢查 OpenAI API Key 是否設置
+                // 檢查 OpenAI API Key 是否設定
                 if (!$('input[name="wp_seo_vi_openai_api_key"]').val().trim()) {
                     alert(wpSeoVi.api_key_required_text);
                     return;
                 }
                 
-                // 禁用批量操作按鈕並顯示進度條
+                // 禁用批次操作按鈕並顯示進度條
                 $('#doaction, #doaction2').prop('disabled', true);
                 $statusSpan.text(wpSeoVi.start_batch_text).css('color', 'blue');
                 $progressContainer.show();
                 $progressBar.css('width', '0%').text('0%');
                 $progressStatus.text(wpSeoVi.prepare_process_text);
                 
-                // 開始批量處理
+                // 開始批次處理
                 processBatch(selectedPosts, 0, selectedPosts.length, wpSeoVi.batch_size || 5);
             }
         } else if (action === 'bulk_delete_vector') {
             if (confirm(wpSeoVi.confirm_bulk_delete)) {
-                // 實現批量刪除功能
+                // 實現批次刪除功能
                 var $statusSpan = $('#wp-seo-vi-batch-action-status');
                 var $progressBar = $('#wp-seo-vi-progress-bar');
                 var $progressContainer = $('#wp-seo-vi-progress-bar-container');
                 var $progressStatus = $('#wp-seo-vi-progress-status');
                 
-                // 禁用批量操作按鈕並顯示進度條
+                // 禁用批次操作按鈕並顯示進度條
                 $('#doaction, #doaction2').prop('disabled', true);
-                $statusSpan.text('開始批量刪除...').css('color', 'blue');
+                $statusSpan.text('開始批次刪除...').css('color', 'blue');
                 $progressContainer.show();
                 $progressBar.css('width', '0%').text('0%');
                 $progressStatus.text('準備刪除向量...');
                 
-                // 實現批量刪除功能的邏輯
+                // 實現批次刪除功能的邏輯
                 processBatchDelete(selectedPosts, 0, selectedPosts.length);
             }
         }

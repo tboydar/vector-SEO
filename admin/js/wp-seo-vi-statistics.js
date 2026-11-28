@@ -4,12 +4,12 @@
 (function($) {
     'use strict';
 
-    // 當文檔準備就緒
+    // 當文件準備就緒
     $(document).ready(function() {
         // 初始化統計圖表
         initUsageChart();
         
-        // 導出CSV按鈕事件
+        // 匯出CSV按鈕事件
         $('#wp-seo-vi-export-csv').on('click', function() {
             exportReportCSV($(this).data('period'));
         });
@@ -28,12 +28,12 @@
     function initUsageChart() {
         var ctx = document.getElementById('wp-seo-vi-usage-chart').getContext('2d');
         
-        // 從本地化數據中獲取圖表數據
+        // 從本地化資料中獲取圖表資料
         var labels = wpSeoViStats.chart.labels;
         var tokenData = wpSeoViStats.chart.tokenData;
         var costData = wpSeoViStats.chart.costData;
         
-        // 創建圖表
+        // 建立圖表
         new Chart(ctx, {
             type: 'bar',
             data: {
@@ -171,7 +171,7 @@
     }
 
     /**
-     * 導出報告為CSV
+     * 匯出報告為CSV
      */
     function exportReportCSV(period) {
         $.ajax({
@@ -190,7 +190,7 @@
                 if (response.success) {
                     $('#wp-seo-vi-export-status').text(wpSeoViStats.messages.exportSuccess);
                     
-                    // 創建並觸發下載
+                    // 建立並觸發下載
                     var blob = new Blob([response.data.data], {type: 'text/csv;charset=utf-8;'});
                     var url = URL.createObjectURL(blob);
                     var link = document.createElement('a');
@@ -224,7 +224,7 @@
             data: {
                 action: 'wp_seo_vi_cleanup_logs',
                 nonce: wpSeoViStats.cleanup_nonce,
-                days: 90 // 保留90天的數據
+                days: 90 // 保留90天的資料
             },
             beforeSend: function() {
                 $('#wp-seo-vi-cleanup-status').text('處理中...');

@@ -9,37 +9,37 @@
     <!-- 說明區塊 -->
     <div class="wp-seo-vi-intro notice notice-info" style="background-color: #f0f6fc; border-left-color: #2271b1; padding: 12px 16px; margin: 20px 0;">
         <h3 style="margin-top: 0;"><?php _e('重複文章比對功能', 'wp-seo-vector-importer'); ?></h3>
-        <p><?php _e('本功能利用向量數據庫中的文章向量，計算文章之間的相似度，幫助您找出可能重複或內容相近的文章。', 'wp-seo-vector-importer'); ?></p>
+        <p><?php _e('本功能利用向量資料庫中的文章向量，計算文章之間的相似度，幫助您找出可能重複或內容相近的文章。', 'wp-seo-vector-importer'); ?></p>
         <p><strong><?php _e('系統會自動:', 'wp-seo-vector-importer'); ?></strong></p>
         <ul style="list-style-type: disc; margin-left: 20px;">
             <li><?php _e('計算所有文章之間的向量相似度', 'wp-seo-vector-importer'); ?></li>
-            <li><?php _e('根據設定的相似度閾值（默認0.7）識別重複內容', 'wp-seo-vector-importer'); ?></li>
+            <li><?php _e('根據設定的相似度閾值（預設0.7）識別重複內容', 'wp-seo-vector-importer'); ?></li>
             <li><?php _e('將相似文章分組顯示，方便您進行合併或修改', 'wp-seo-vector-importer'); ?></li>
         </ul>
         <p><strong><?php _e('使用方式：', 'wp-seo-vector-importer'); ?></strong> <?php _e('設定相似度閾值（越高表示要求越嚴格），選擇比對模型，然後點擊「開始比對」按鈕。比對完成後，系統會顯示所有相似文章組。', 'wp-seo-vector-importer'); ?></p>
         <p><?php _e('注意：此功能需要先將文章建立向量索引後才能使用。', 'wp-seo-vector-importer'); ?></p>
     </div>
 
-    <!-- 向量數據統計信息 -->
+    <!-- 向量資料統計資訊 -->
     <div class="wp-seo-vi-summary-card" style="background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); padding: 15px; margin: 15px 0;">
-        <h3><?php _e('向量數據庫統計', 'wp-seo-vector-importer'); ?></h3>
+        <h3><?php _e('向量資料庫統計', 'wp-seo-vector-importer'); ?></h3>
         <?php 
         $vector_count = $this->db->get_vector_count();
         ?>
         <p>
             <?php 
             if ($vector_count) {
-                echo sprintf(__('向量數據庫中共有 <strong>%d</strong> 篇文章的向量數據。', 'wp-seo-vector-importer'), $vector_count);
+                echo sprintf(__('向量資料庫中共有 <strong>%d</strong> 篇文章的向量資料。', 'wp-seo-vector-importer'), $vector_count);
             } else {
-                echo __('向量數據庫中尚無文章數據，請先至「向量索引」頁面索引文章。', 'wp-seo-vector-importer');
+                echo __('向量資料庫中尚無文章資料，請先至「向量索引」頁面索引文章。', 'wp-seo-vector-importer');
             }
             ?>
         </p>
     </div>
 
-    <!-- 比對設置和控制區域 -->
+    <!-- 比對設定和控制區域 -->
     <div class="wp-seo-vi-control-panel" style="background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); padding: 15px; margin: 15px 0;">
-        <h3><?php _e('比對設置', 'wp-seo-vector-importer'); ?></h3>
+        <h3><?php _e('比對設定', 'wp-seo-vector-importer'); ?></h3>
         
         <table class="form-table">
             <tr>
@@ -52,7 +52,7 @@
                     <span id="threshold-value"><?php echo esc_html($similarity_threshold); ?></span>
                     <p class="description">
                         <?php _e('設定文章相似度的判定閾值（0.5-1.0），值越高要求越嚴格。', 'wp-seo-vector-importer'); ?><br>
-                        <?php _e('推薦設置：0.7-0.8', 'wp-seo-vector-importer'); ?>
+                        <?php _e('推薦設定：0.7-0.8', 'wp-seo-vector-importer'); ?>
                     </p>
                 </td>
             </tr>
@@ -95,7 +95,7 @@
     <div id="wp-seo-vi-results-container" style="display: none; margin-top: 20px;">
         <h2><?php _e('比對結果', 'wp-seo-vector-importer'); ?></h2>
         <div id="wp-seo-vi-duplicate-results" class="wp-seo-vi-results-wrapper" style="background: #fff; border: 1px solid #ccd0d4; box-shadow: 0 1px 1px rgba(0,0,0,.04); padding: 15px; margin-bottom: 20px;">
-            <!-- 結果將通過JS動態填充 -->
+            <!-- 結果將透過 JS動態填充 -->
         </div>
     </div>
     

@@ -39,13 +39,13 @@ class WP_SEO_VI_OpenAI_API {
             'input' => 0.15,              // $0.15/百萬input tokens
             'cached_input' => 0.075,      // $0.075/百萬cached input tokens
             'output' => 0.60,             // $0.60/百萬output tokens
-            'batch_input' => 0.075,       // 批處理：$0.075/百萬input tokens (50% off)
-            'batch_output' => 0.30        // 批處理：$0.30/百萬output tokens (50% off)
+            'batch_input' => 0.075,       // 批次處理：$0.075/百萬input tokens (50% off)
+            'batch_output' => 0.30        // 批次處理：$0.30/百萬output tokens (50% off)
         ]
     ];
     
     /**
-     * GPT模型標識符
+     * GPT模型識別符
      * @var string
      */
     private $gpt_model = 'gpt-4o-mini';
@@ -58,7 +58,7 @@ class WP_SEO_VI_OpenAI_API {
     public function __construct( $api_key ) {
         $this->api_key = trim( $api_key );
         
-        // 從數據庫獲取模型費率設置（如果存在）
+        // 從資料庫獲取模型費率設定（如果存在）
         $db = new WP_SEO_VI_Database();
         $embedding_rate = floatval($db->get_setting('token_rate', '0.15'));
         $this->model_rates['text-embedding-3-small'] = $embedding_rate;
@@ -147,10 +147,10 @@ class WP_SEO_VI_OpenAI_API {
      * @return float 估計成本（美元）
      */
     private function calculate_cost($tokens) {
-        // 獲取從數據庫設置的費率，如果不存在則使用默認費率
+        // 獲取從資料庫設定的費率，如果不存在則使用預設費率
         global $wpdb;
         $db = new WP_SEO_VI_Database();
-        $token_rate = floatval($db->get_setting('token_rate', '0.15')); // text-embedding-3-small的默認費率是$0.15/百萬token
+        $token_rate = floatval($db->get_setting('token_rate', '0.15')); // text-embedding-3-small的預設費率是$0.15/百萬token
         
         // 計算成本：tokens / 1,000,000 * rate
         return ($tokens / 1000000) * $token_rate;
@@ -164,7 +164,7 @@ class WP_SEO_VI_OpenAI_API {
      * @param string $operation_type 操作類型
      * @param string|null $batch_id 批次處理ID（可選）
      * @param string $model_type 使用的模型類型
-     * @param string $token_type 令牌類型 ('input', 'output', 'batch_input', 'batch_output')
+     * @param string $token_type token 類型 ('input', 'output', 'batch_input', 'batch_output')
      * @return bool 成功或失敗
      */
     private function log_usage($tokens, $post_id = null, $operation_type = 'single_embedding', $batch_id = null, $model_type = 'text-embedding-3-small', $token_type = 'input') {
@@ -176,7 +176,7 @@ class WP_SEO_VI_OpenAI_API {
             if (isset($this->model_rates['gpt-4o-mini'][$token_type])) {
                 $rate = $this->model_rates['gpt-4o-mini'][$token_type];
             } else {
-                // 默認使用input費率
+                // 預設使用input費率
                 $rate = $this->model_rates['gpt-4o-mini']['input'];
             }
         } else {
@@ -267,7 +267,7 @@ class WP_SEO_VI_OpenAI_API {
             return new WP_Error('empty_input', __('Input text cannot be empty.', 'wp-seo-vector-importer'));
         }
         
-        // 如果輸入文本太長，進行極度保守的智能截斷確保不超過Token限制
+        // 如果輸入文本太長，進行極度保守的智慧截斷確保不超過Token限制
         if (is_string($input)) {
             $input = $this->truncate_text_to_token_limit($input, 6000); // 更激進的截斷 - 只使用約73%的上限
         } elseif (is_array($input)) {
@@ -322,23 +322,23 @@ class WP_SEO_VI_OpenAI_API {
      */
     public function estimate_tokens($text) {
         // 更加保守的估算方法：
-        // 1. 對於中文字符，使用更高的token消耗率
+        // 1. 對於中文字元，使用更高的token消耗率
         // 2. 增加更大的安全係數
         // 3. 特別處理長文本
         
         $text = trim($text);
         $chars = mb_strlen($text);
         
-        // 檢測中文字符的比例
+        // 檢測中文字元的比例
         $chinese_chars = preg_match_all('/\p{Han}/u', $text, $matches);
         $chinese_ratio = $chars > 0 ? $chinese_chars / $chars : 0;
         
-        // 對中文內容使用更保守的係數：中文字符可能產生更多的tokens
-        // 中文字符比例越高，每個字符的平均token成本越高
-        $chars_per_token = 2.0; // 基本估算：每2個字符約1個token
+        // 對中文內容使用更保守的係數：中文字元可能產生更多的tokens
+        // 中文字元比例越高，每個字元的平均token成本越高
+        $chars_per_token = 2.0; // 基本估算：每2個字元約1個token
         
         if ($chinese_ratio > 0.5) { // 如果中文佔比超過50%
-            $chars_per_token = 1.5; // 每1.5個字符約1個token (更保守)
+            $chars_per_token = 1.5; // 每1.5個字元約1個token (更保守)
         }
         
         // 計算基本估算
@@ -358,14 +358,14 @@ class WP_SEO_VI_OpenAI_API {
     }
     
     /**
-     * 智能截取文本以控制token數量（極度保守版本）
+     * 智慧截取文本以控制token數量（極度保守版本）
      *
      * @param string $text 原始文本
      * @param int $max_tokens 最大token數量
      * @return string 截取後的文本
      */
     public function truncate_text_to_token_limit($text, $max_tokens = 6000) {
-        // 更大幅度降低默認最大token限制到6000，為API限制(8192)留出非常充足的安全餘量
+        // 更大幅度降低預設最大token限制到6000，為API限制(8192)留出非常充足的安全餘量
         // 使用百分比：約為API限制的73%，確保安全餘量
         
         // 先進行估算
@@ -379,12 +379,12 @@ class WP_SEO_VI_OpenAI_API {
         // 計算截斷比例 - 保守處理
         $truncation_ratio = ($max_tokens / $estimated_tokens) * 0.85; // 再增加15%的安全餘量
         
-        // 計算字符限制
+        // 計算字元限制
         $total_chars = mb_strlen($text);
         $target_length = floor($total_chars * $truncation_ratio);
         
         // 避免截取太少
-        $target_length = max($target_length, 1000); // 確保至少保留1000個字符
+        $target_length = max($target_length, 1000); // 確保至少保留1000個字元
         $target_length = min($target_length, $total_chars); // 但不超過原始長度
         
         // 初步截取
@@ -514,7 +514,7 @@ class WP_SEO_VI_OpenAI_API {
     }
     
     /**
-     * 設置使用的模型
+     * 設定使用的模型
      *
      * @param string $embedding_model 嵌入模型名稱
      * @param string $gpt_model GPT模型名稱

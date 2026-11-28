@@ -4,7 +4,7 @@
 (function($) {
     'use strict';
 
-    // 當文檔準備就緒
+    // 當文件準備就緒
     $(document).ready(function() {
         // 清理舊的token使用記錄按鈕事件
         $('#wp-seo-vi-cleanup-logs').on('click', function() {
@@ -13,23 +13,23 @@
             }
         });
         
-        // 啟用預算警報時，檢查預算限制是否設置
+        // 啟用預算警報時，檢查預算限制是否設定
         $('#wp_seo_vi_enable_alerts').on('change', function() {
             if (this.checked && parseFloat($('#wp_seo_vi_budget_limit').val()) <= 0) {
-                alert('要啟用預算警報，請先設置有效的預算上限。');
+                alert('要啟用預算警報，請先設定有效的預算上限。');
                 this.checked = false;
             }
         });
         
-        // 強制執行預算限制時，檢查預算限制是否設置
+        // 強制執行預算限制時，檢查預算限制是否設定
         $('#wp_seo_vi_enforce_budget_limit').on('change', function() {
             if (this.checked && parseFloat($('#wp_seo_vi_budget_limit').val()) <= 0) {
-                alert('要強制執行預算限制，請先設置有效的預算上限。');
+                alert('要強制執行預算限制，請先設定有效的預算上限。');
                 this.checked = false;
             }
         });
         
-        // 資料庫類型保存表單提交
+        // 資料庫類型儲存表單提交
         $('#wp-seo-vi-db-type-form').on('submit', function(e) {
             e.preventDefault();
             saveDbType();
@@ -46,7 +46,7 @@
     });
 
     /**
-     * 保存資料庫類型設定
+     * 儲存資料庫類型設定
      */
     function saveDbType() {
         var dbType = $('input[name="wp_seo_vi_db_type"]:checked').val();
@@ -217,7 +217,7 @@
             data: {
                 action: 'wp_seo_vi_cleanup_logs',
                 nonce: wpSeoViSettings.cleanup_nonce,
-                days: 90 // 保留90天的數據
+                days: 90 // 保留90天的資料
             },
             beforeSend: function() {
                 $('#wp-seo-vi-cleanup-status').text('處理中...');
