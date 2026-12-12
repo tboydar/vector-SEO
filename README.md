@@ -167,6 +167,18 @@ vector-SEO/
 
 可降低「API 設定」中的批次處理數量，並在伺服器負載較低時重新執行。若仍有錯誤，請查看「向量索引」頁面的 Error Log。
 
+## 不用呼叫 API 就能驗算的向量範例
+
+固定第一個向量為 `[3, 4]`，長度為 5。依[餘弦相似度的正規化內積公式](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html)，把內積除以兩個向量長度的乘積，就能手算下表。
+
+| 第二個向量 | 計算 | 相似度 |
+| --- | --- | --- |
+| `[6, 8]` | 50 ÷ (5 × 10) | 1 |
+| `[0, 5]` | 20 ÷ (5 × 5) | 0.8 |
+| `[4, -3]` | 0 ÷ (5 × 5) | 0 |
+
+[資料庫基底類別](includes/class-wp-seo-vi-database.php)和 [WordPress 實作](includes/class-wp-seo-vi-wp-database.php)的 `calculate_cosine_similarity()` 遇到空陣列、維度不符或零向量也會回傳 `0.0`。若匯入後大量結果為零，建議先確認向量來自相同模型、維度一致且長度大於零，再調整比對門檻。
+
 ## 開發與驗證
 
 此 repository 目前沒有自動化測試或套件建置流程。修改 PHP 後，至少可執行語法檢查：
