@@ -18,3 +18,13 @@ wp-content/wp-cache-config.php
 # 系統檔案
 .DS_Store
 Thumbs.db
+
+# Local settings and generated data
+.env
+.env.*
+!.env.example
+!.env.*.example
+data/*.db*
+data/*.sqlite*
+data/*.sql
+data/*.sql.gz
